@@ -1,7 +1,9 @@
 name: dependabot-auto-merge
 
 # Turns on auto-merge for Dependabot pull requests that are minor or patch updates.
-# GitHub merges them only after every required check of the main protection ruleset is green.
+# GitHub merges them only after every required status check of the main branch protection is green.
+# Needs the repository setting "Allow auto-merge" (Settings > General > Pull Requests). Without it
+# the merge step fails with "Auto merge is not allowed for this repository".
 # Major updates are left for a human. GitHub Actions bumps stay manual too: the workflow token
 # may not modify workflow files, so it cannot merge them.
 
