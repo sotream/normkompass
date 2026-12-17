@@ -68,6 +68,12 @@ describe('toView', () => {
     expect(toView({ status, body: { message: 'x' } })).toMatchObject({ kind: 'error', title });
   });
 
+  it('tells the daily limit from the rate limit', () => {
+    expect(
+      toView({ status: 429, body: { message: 'Daily limit of model calls reached' } }),
+    ).toMatchObject({ title: 'Daily limit reached' });
+  });
+
   it('shows an unreachable API as an error', () => {
     expect(toView({ unreachable: true })).toMatchObject({
       kind: 'error',

@@ -69,7 +69,7 @@ The page SHALL NOT use analytics, cookies, third-party fonts or scripts, and SHA
 - **THEN** every request goes to the origin of the API
 
 ### Requirement: Protections before non-local use
-The API SHALL, before the page is documented as usable on a non-local address, limit requests per client, cap model calls per day, time out slow requests and send a content security policy that allows only its own origin, and the documentation SHALL state that the page is meant for local use until then.
+The API SHALL, before the page is documented as usable on a non-local address, limit requests per client, cap model calls per day, time out slow requests, limit the size of request bodies and send a content security policy that allows only its own origin, and the documentation SHALL state that the page is meant for local use until then.
 
 #### Scenario: Rate limit
 - **WHEN** one client exceeds the allowed request rate
