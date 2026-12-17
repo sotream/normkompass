@@ -19,6 +19,7 @@ import {
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AskController } from './ask.controller.js';
+import { ASK_LIMITS, AskLimits } from './limits.js';
 import { ASK_SERVICE, PipelineAskService } from './ask.service.js';
 
 /** End to end: HTTP -> Postgres retrieval (fake embedder) -> scripted model -> code verification. */
@@ -52,7 +53,13 @@ describe.skipIf(!DATABASE_URL)('POST /ask end to end (Postgres, scripted model)'
     );
     const moduleRef = await Test.createTestingModule({
       controllers: [AskController],
-      providers: [{ provide: ASK_SERVICE, useValue: service }],
+      providers: [
+        { provide: ASK_SERVICE, useValue: service },
+        {
+          provide: ASK_LIMITS,
+          useValue: new AskLimits({ perMinute: 1000, dailyCap: 1000, timeoutMs: 60_000 }),
+        },
+      ],
     }).compile();
     const app = moduleRef.createNestApplication();
     await app.init();
