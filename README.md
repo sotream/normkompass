@@ -126,7 +126,7 @@ are the places where it is visible and checkable:
   below vector-only search, and a reranker that is too slow to use; "Limitations" lists what is unknown.
 - **A strict product rule enforced in code.** An answer needs a citation whose quote is a verbatim substring of
   the retrieved text; any failed citation turns the whole answer into a refusal.
-- **Scope.** What was deliberately left out (no UI, no auth, no promise of current law) is stated, not
+- **Scope.** What was deliberately left out (no UI yet, no auth, no promise of current law) is stated, not
   hidden.
 
 ## Not legal advice
@@ -397,7 +397,10 @@ invented text, not a real policy. The Markdown source under `packages/corpus/tes
 - **Not legal advice.** See the section above.
 - **Cloud embedding models were not evaluated** (no API key was provided), and no cost or latency figures
   exist for hosted generation beyond the labeled runs.
-- **Out of scope for v1:** a user interface, authentication, multi-tenancy, scheduled updates, deployment
+- **No user interface yet.** A question page served by the API for local use is decided
+  ([ADR 0006](docs/adr/0006-where-the-ui-is-served.md)) and specified, not implemented. It is not meant for
+  public hosting.
+- **Out of scope for v1:** authentication, multi-tenancy, scheduled updates, deployment
   configuration, and EU law (DSGVO, EUR-Lex).
 
 ## Answers and citations
