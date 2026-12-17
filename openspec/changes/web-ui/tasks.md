@@ -1,9 +1,9 @@
 ## 1. Page
 
-- [ ] 1.1 Add the static page and a render function from an `AnswerResponse` to the page content, with tests for a cited answer, a refusal, markup in text and each error state
-- [ ] 1.2 Serve the page at the root address from the API application, with a test that the page is returned and shows the notice
+- [x] 1.1 Add the static page and a render function from an `AnswerResponse` to the page content, with tests for a cited answer, a refusal, markup in text and each error state
+- [x] 1.2 Serve the page at the root address from the API application, with a test that the page is returned and shows the notice
 - [ ] 1.3 Make the page accessible (label, announced results, focus, contrast, language marks) and record a manual keyboard and screen reader check in the pull request
-- [ ] 1.4 Listen on the loopback address by default, with a test
+- [x] 1.4 Listen on the loopback address by default, with a test
 
 ## 2. Protections
 

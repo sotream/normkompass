@@ -126,7 +126,7 @@ are the places where it is visible and checkable:
   below vector-only search, and a reranker that is too slow to use; "Limitations" lists what is unknown.
 - **A strict product rule enforced in code.** An answer needs a citation whose quote is a verbatim substring of
   the retrieved text; any failed citation turns the whole answer into a refusal.
-- **Scope.** What was deliberately left out (no UI yet, no auth, no promise of current law) is stated, not
+- **Scope.** What was deliberately left out (no public deployment, no auth, no promise of current law) is stated, not
   hidden.
 
 ## Not legal advice
@@ -153,6 +153,13 @@ The API (`apps/api`) exposes `GET /health`, `POST /search` with `{"question": ".
 chunks with source, path, URL and Stand) and `POST /ask` with `{"question": "..."}`, which returns
 `{answer, citations[{source, path, url, quote}], refused, stand}`. `/ask` needs a configured answer model (see
 "Answer providers"); without it the endpoint answers 503 and sends nothing to the network.
+
+The API also serves a question page at `/` ([ADR 0006](docs/adr/0006-where-the-ui-is-served.md)): type a
+question and see the answer with its citations (source, path, link and the quoted passage) or a refusal. Start
+the API (`pnpm build && pnpm --filter @normkompass/api start`) and open <http://127.0.0.1:3000/>. The API
+listens on 127.0.0.1 only, unless `HOST` is set. The page is for local use: the API has no rate limit, no cap
+on model calls and no content security policy yet, so do not expose it to other machines or the internet; every
+question sent through it is a model call that costs money with a hosted provider.
 
 `pnpm ingest` fetches five laws from gesetze-im-internet.de one request at a time
 (about 10 seconds), caches them, and reports units, skipped norms and the "Stand" of each
@@ -397,9 +404,9 @@ invented text, not a real policy. The Markdown source under `packages/corpus/tes
 - **Not legal advice.** See the section above.
 - **Cloud embedding models were not evaluated** (no API key was provided), and no cost or latency figures
   exist for hosted generation beyond the labeled runs.
-- **No user interface yet.** A question page served by the API for local use is decided
-  ([ADR 0006](docs/adr/0006-where-the-ui-is-served.md)) and specified, not implemented. It is not meant for
-  public hosting.
+- **The question page is for local use only.** It has no rate limit, no cap on model calls and no content
+  security policy yet, and there is no public deployment. It shows the quote and a link to the law text, not
+  the surrounding passage, and it was not checked with a screen reader.
 - **Out of scope for v1:** authentication, multi-tenancy, scheduled updates, deployment
   configuration, and EU law (DSGVO, EUR-Lex).
 
