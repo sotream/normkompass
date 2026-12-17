@@ -5,6 +5,7 @@ import { ConfigurationError, type AnswerResponse } from '@normkompass/answer';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { AskController } from './ask.controller.js';
+import { ASK_LIMITS, AskLimits } from './limits.js';
 import { ASK_SERVICE, type AskPort } from './ask.service.js';
 
 const ANSWER: AnswerResponse = {
@@ -28,7 +29,13 @@ describe('POST /ask', () => {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       controllers: [AskController],
-      providers: [{ provide: ASK_SERVICE, useValue: { ask } }],
+      providers: [
+        { provide: ASK_SERVICE, useValue: { ask } },
+        {
+          provide: ASK_LIMITS,
+          useValue: new AskLimits({ perMinute: 1000, dailyCap: 1000, timeoutMs: 1000 }),
+        },
+      ],
     }).compile();
     app = moduleRef.createNestApplication();
     await app.init();
@@ -73,5 +80,64 @@ describe('POST /ask', () => {
     const res = await request(app.getHttpServer()).post('/ask').send({ question: 'Frage?' });
     expect(res.status).toBe(500);
     expect(JSON.stringify(res.body)).not.toContain('secret');
+  });
+});
+
+describe('POST /ask protections', () => {
+  const build = async (
+    options: ConstructorParameters<typeof AskLimits>[0],
+    ask: AskPort['ask'],
+  ) => {
+    const moduleRef = await Test.createTestingModule({
+      controllers: [AskController],
+      providers: [
+        { provide: ASK_SERVICE, useValue: { ask } },
+        { provide: ASK_LIMITS, useValue: new AskLimits(options) },
+      ],
+    }).compile();
+    const app = moduleRef.createNestApplication();
+    await app.init();
+    return app;
+  };
+  const post = (app: INestApplication) =>
+    request(app.getHttpServer()).post('/ask').send({ question: 'Frage?' });
+
+  it('answers 429 and makes no model call over the rate limit', async () => {
+    const ask = vi.fn<AskPort['ask']>(() => Promise.resolve(ANSWER));
+    const app = await build({ perMinute: 2, dailyCap: 100, timeoutMs: 1000 }, ask);
+    expect((await post(app)).status).toBe(200);
+    expect((await post(app)).status).toBe(200);
+    const res = await post(app);
+    expect(res.status).toBe(429);
+    expect(ask).toHaveBeenCalledTimes(2);
+    await app.close();
+  });
+
+  it('answers 429 with a daily message and makes no model call over the daily cap', async () => {
+    const ask = vi.fn<AskPort['ask']>(() => Promise.resolve(ANSWER));
+    const app = await build({ perMinute: 100, dailyCap: 1, timeoutMs: 1000 }, ask);
+    expect((await post(app)).status).toBe(200);
+    const res = await post(app);
+    expect(res.status).toBe(429);
+    expect((res.body as { message: string }).message).toMatch(/daily/i);
+    expect(ask).toHaveBeenCalledTimes(1);
+    await app.close();
+  });
+
+  it('does not count invalid questions against the daily cap', async () => {
+    const ask = vi.fn<AskPort['ask']>(() => Promise.resolve(ANSWER));
+    const app = await build({ perMinute: 100, dailyCap: 1, timeoutMs: 1000 }, ask);
+    await request(app.getHttpServer()).post('/ask').send({ question: '' });
+    expect((await post(app)).status).toBe(200);
+    await app.close();
+  });
+
+  it('answers 504 when the model takes too long', async () => {
+    const app = await build(
+      { perMinute: 100, dailyCap: 100, timeoutMs: 20 },
+      () => new Promise(() => undefined),
+    );
+    expect((await post(app)).status).toBe(504);
+    await app.close();
   });
 });

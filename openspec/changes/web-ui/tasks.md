@@ -7,11 +7,11 @@
 
 ## 2. Protections
 
-- [ ] 2.1 Rate limit per client with a test that the model is not called over the limit
-- [ ] 2.2 Daily cap on model calls with a test
-- [ ] 2.3 Request timeout and content security policy with tests
+- [x] 2.1 Rate limit per client with a test that the model is not called over the limit
+- [x] 2.2 Daily cap on model calls with a test
+- [x] 2.3 Request timeout, request body size limit and content security policy with tests
 
 ## 3. Wrap-up
 
-- [ ] 3.1 Update the README: the page and how to start it for local use, the user interface removed from "Out of scope for v1", the protections stated as a precondition for non-local use
+- [x] 3.1 Update the README: the page and how to start it for local use, the user interface removed from "Out of scope for v1", the protections stated as a precondition for non-local use
 - [ ] 3.2 Run `openspec archive web-ui`, keeping the Purpose section filled

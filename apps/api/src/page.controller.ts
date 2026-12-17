@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Controller, Get, Header, Inject, NotFoundException, Param } from '@nestjs/common';
-import { PAGE_HTML } from './page/page.js';
+import { PAGE_CSS, PAGE_HTML } from './page/page.js';
 
 export const PAGE_DIR = Symbol('PAGE_DIR');
 
@@ -17,6 +17,12 @@ export class PageController {
   @Header('content-type', 'text/html; charset=utf-8')
   index(): string {
     return PAGE_HTML;
+  }
+
+  @Get('page/style.css')
+  @Header('content-type', 'text/css; charset=utf-8')
+  style(): string {
+    return PAGE_CSS;
   }
 
   @Get('page/:file')

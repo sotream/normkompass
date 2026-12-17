@@ -50,6 +50,12 @@ export function toView(outcome: Outcome): View {
     );
   }
   if (status === 429) {
+    if (isObject(body) && typeof body.message === 'string' && /daily/i.test(body.message)) {
+      return error(
+        'Daily limit reached',
+        'The API has used up its model calls for today. Try again tomorrow.',
+      );
+    }
     return error('Too many requests', 'Wait a moment and try again.');
   }
   if (status === 503) {

@@ -1,11 +1,4 @@
-export const PAGE_HTML = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Normkompass: ask the law</title>
-<style>
-  body { font: 1rem/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+export const PAGE_CSS = `  body { font: 1rem/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; max-width: 46rem; margin: 0 auto; padding: 1rem; }
   .notice { border: 2px solid #1a1a1a; padding: .5rem .75rem; background: #fff8dc; }
   textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; border: 2px solid #1a1a1a; }
   button { font: inherit; padding: .4rem .9rem; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
@@ -18,7 +11,15 @@ export const PAGE_HTML = `<!doctype html>
   blockquote { margin: .5rem 0 1rem 0; padding-left: .75rem; border-left: 3px solid #888; }
   mark { background: #ffe97a; color: #1a1a1a; }
   ul.examples { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-</style>
+`;
+
+export const PAGE_HTML = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normkompass: ask the law</title>
+<link rel="stylesheet" href="/page/style.css">
 </head>
 <body>
 <main>

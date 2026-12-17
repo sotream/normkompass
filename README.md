@@ -157,9 +157,13 @@ chunks with source, path, URL and Stand) and `POST /ask` with `{"question": "...
 The API also serves a question page at `/` ([ADR 0006](docs/adr/0006-where-the-ui-is-served.md)): type a
 question and see the answer with its citations (source, path, link and the quoted passage) or a refusal. Start
 the API (`pnpm build && pnpm --filter @normkompass/api start`) and open <http://127.0.0.1:3000/>. The API
-listens on 127.0.0.1 only, unless `HOST` is set. The page is for local use: the API has no rate limit, no cap
-on model calls and no content security policy yet, so do not expose it to other machines or the internet; every
-question sent through it is a model call that costs money with a hosted provider.
+listens on 127.0.0.1 only, unless `HOST` is set. The page is meant for local use. `POST /ask` is limited to 10
+requests per minute per client address (`ASK_RATE_PER_MINUTE`), 200 model calls per UTC day for the whole API
+(`ASK_DAILY_CAP`, answered with 429) and 60 seconds per question (`ASK_TIMEOUT_MS`, answered with 504); request
+bodies are limited to 16 kB and every response carries a content security policy that allows only the API's
+own origin. These counters live in memory and restart with the process. There is no authentication, so
+exposing the API to other machines still lets anyone spend the daily cap; every question is a model call that
+costs money with a hosted provider.
 
 `pnpm ingest` fetches five laws from gesetze-im-internet.de one request at a time
 (about 10 seconds), caches them, and reports units, skipped norms and the "Stand" of each
@@ -404,8 +408,8 @@ invented text, not a real policy. The Markdown source under `packages/corpus/tes
 - **Not legal advice.** See the section above.
 - **Cloud embedding models were not evaluated** (no API key was provided), and no cost or latency figures
   exist for hosted generation beyond the labeled runs.
-- **The question page is for local use only.** It has no rate limit, no cap on model calls and no content
-  security policy yet, and there is no public deployment. It shows the quote and a link to the law text, not
+- **The question page is for local use only.** There is no authentication and no public deployment; the
+  rate limit and the daily cap are in memory, per process. It shows the quote and a link to the law text, not
   the surrounding passage, and it was not checked with a screen reader.
 - **Out of scope for v1:** authentication, multi-tenancy, scheduled updates, deployment
   configuration, and EU law (DSGVO, EUR-Lex).
