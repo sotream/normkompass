@@ -410,7 +410,7 @@ invented text, not a real policy. The Markdown source under `packages/corpus/tes
   exist for hosted generation beyond the labeled runs.
 - **The question page is for local use only.** There is no authentication and no public deployment; the
   rate limit and the daily cap are in memory, per process. It shows the quote and a link to the law text, not
-  the surrounding passage, and it was not checked with a screen reader.
+  the surrounding passage, and no manual keyboard or screen reader check was performed.
 - **Out of scope for v1:** authentication, multi-tenancy, scheduled updates, deployment
   configuration, and EU law (DSGVO, EUR-Lex).
 
