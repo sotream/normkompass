@@ -170,8 +170,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0)
       '@fission-ai/openspec':
-        specifier: 2.3.0
-        version: 2.3.0(@types/node@24.19.5)
+        specifier: 2.4.2
+        version: 2.4.2(@types/node@24.19.5)
       '@swc/core':
         specifier: ^1.16.31
         version: 1.16.31
@@ -358,8 +358,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fission-ai/openspec@2.3.0':
-    resolution: {integrity: sha512-WhV/S7DBDKW0ukNjfIXV8nNpmUCK6u/1xGvpudWBgztnBNbwMsBCjuwL56InmIwhXQI9iEC8IWo9wrfrcLs6VQ==}
+  '@fission-ai/openspec@2.4.2':
+    resolution: {integrity: sha512-Ys5uQAjCtEnMUw7PD3EfFNTd666hKZB3Rowby/a1/O4aZe3ACiO2rlYXH88XFn5QBRDbBebT3p5wfkejXYGRTQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -2097,8 +2097,8 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  skills@1.9.0:
-    resolution: {integrity: sha512-8p27fa6SnpDLrGIpqbhNIHg8+uukR2lg/0qDoKPk85pU3/zyXiU67tEjvXHLrzybBefIAWpWZ2Oc+enlvSSVqg==}
+  skills@1.10.1:
+    resolution: {integrity: sha512-1MeCSbmkj2h67upAOckv0Wvo22hjnghhJGp7NeBWkmWe0+1Pmmat5apbNd+RfmzpJZHMyD00Ztk+YojglGS6bQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -2479,7 +2479,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fission-ai/openspec@2.3.0(@types/node@24.19.5)':
+  '@fission-ai/openspec@2.4.2(@types/node@24.19.5)':
     dependencies:
       '@inquirer/core': 12.0.6(@types/node@24.19.5)
       '@inquirer/prompts': 8.7.5(@types/node@24.19.5)
@@ -2490,7 +2490,7 @@ snapshots:
       diff: 9.0.0
       ora: 9.4.1
       picomatch: 4.0.7
-      skills: 1.9.0
+      skills: 1.10.1
       tinyglobby: 0.2.17
       yaml: 2.9.1
       zod: 4.6.7
@@ -4123,7 +4123,7 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  skills@1.9.0:
+  skills@1.10.1:
     dependencies:
       nostics: 1.4.0
       tar: 7.5.23
