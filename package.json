@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@fission-ai/openspec": "2.3.0",
+    "@fission-ai/openspec": "2.4.2",
     "@swc/core": "^1.16.31",
     "@types/node": "^24.19.5",
     "eslint": "^10.16.0",
